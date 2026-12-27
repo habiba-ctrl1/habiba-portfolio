@@ -1,725 +1,211 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Habiba Asghar | Full Stack Developer & Software Engineer</title>
-  <meta name="description" content="Habiba Asghar - Results-driven Full Stack Developer & SEO Engineer with 2+ years delivering 12+ production-grade web apps in Next.js, React & Node.js. Building scalable CRM systems and SEO-optimized digital products for global clients. Open to full-time remote roles.">
-  <meta name="keywords" content="Full Stack Developer, Software Engineer, SEO Engineer, Technical SEO, Next.js, React, Node.js, CRM Developer, Remote Developer, Web Development, Habiba Asghar">
-  <meta name="author" content="Habiba Asghar">
-  <meta property="og:title" content="Habiba Asghar | Full Stack Developer">
-  <meta property="og:description" content="Full Stack Developer building enterprise-grade web applications and CRM solutions for global clients.">
-  <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-:root {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #12121a;
-  --bg-card: #1a1a2e;
-  --bg-card-hover: #1f1f35;
-  --accent: #6c63ff;
-  --accent-light: #8b83ff;
-  --accent-glow: rgba(108,99,255,0.3);
-  --text-primary: #f0f0f5;
-  --text-secondary: #a0a0b8;
-  --text-muted: #6a6a80;
-  --border: rgba(255,255,255,0.06);
-  --gradient-1: linear-gradient(135deg, #6c63ff 0%, #e040fb 100%);
-  --gradient-2: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
-  --shadow-card: 0 8px 32px rgba(0,0,0,0.3);
-  --shadow-glow: 0 0 30px rgba(108,99,255,0.15);
-  --radius: 16px;
-  --radius-sm: 10px;
-  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
-  --font: 'Inter', system-ui, -apple-system, sans-serif;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body { font-family: var(--font); background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-a { color: inherit; text-decoration: none; }
-ul { list-style: none; }
-img { max-width: 100%; display: block; }
-button { font-family: inherit; cursor: pointer; border: none; }
-.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.section { padding: 100px 0; }
-.section-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-.section-label::before { content: ''; width: 30px; height: 2px; background: var(--accent); }
-.section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
-.section-subtitle { color: var(--text-secondary); font-size: 1.05rem; max-width: 600px; margin-bottom: 48px; }
-.gradient-text { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 0; transition: var(--transition); background: rgba(10,10,15,0.8); backdrop-filter: blur(20px); border-bottom: 1px solid transparent; }
-.navbar.scrolled { border-bottom-color: var(--border); padding: 10px 0; }
-.navbar .container { display: flex; align-items: center; justify-content: space-between; }
-.nav-logo { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.5px; }
-.nav-logo span { color: var(--accent); }
-.nav-links { display: flex; gap: 32px; }
-.nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); transition: var(--transition); position: relative; }
-.nav-links a:hover { color: var(--text-primary); }
-.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: var(--transition); }
-.nav-links a:hover::after { width: 100%; }
-.nav-cta { padding: 8px 20px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; background: var(--accent); color: #fff; transition: var(--transition); }
-.nav-cta:hover { background: var(--accent-light); transform: translateY(-1px); }
-.nav-toggle { display: none; background: none; color: var(--text-primary); font-size: 1.5rem; }
-.hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 80px; }
-.hero::before { content: ''; position: absolute; top: -50%; right: -30%; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%); animation: float 8s ease-in-out infinite; }
-@keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-30px, 20px); } }
-.hero-content { position: relative; z-index: 1; }
-.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 50px; background: rgba(108,99,255,0.1); border: 1px solid rgba(108,99,255,0.2); font-size: 0.85rem; color: var(--accent-light); margin-bottom: 24px; }
-.hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-.hero h1 { font-size: clamp(2.5rem, 6vw, 4.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
-.hero p { font-size: 1.15rem; color: var(--text-secondary); max-width: 560px; margin-bottom: 36px; }
-.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: var(--radius-sm); font-size: 0.95rem; font-weight: 600; transition: var(--transition); }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: var(--shadow-glow); }
-.btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--border); }
-.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-.hero-stats { display: flex; gap: 40px; }
-.hero-stat h3 { font-size: 2rem; font-weight: 700; }
-.hero-stat p { font-size: 0.85rem; color: var(--text-muted); }
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-.about-image { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/5; background: var(--bg-card); display: flex; align-items: center; justify-content: center; }
-.about-image .placeholder-avatar { width: 200px; height: 200px; border-radius: 50%; background: var(--gradient-1); display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 700; color: #fff; }
-.about-text p { color: var(--text-secondary); margin-bottom: 16px; }
-.about-info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
-.about-info-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-secondary); }
-.about-info-item strong { color: var(--text-primary); }
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-.skill-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: var(--transition); }
-.skill-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow-glow); }
-.skill-card-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(108,99,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 20px; }
-.skill-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
-.skill-card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px; }
-.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.skill-tag { padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; background: rgba(108,99,255,0.08); color: var(--accent-light); border: 1px solid rgba(108,99,255,0.15); }
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 24px; }
-.project-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: var(--transition); }
-.project-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow-glow); }
-.project-thumb { height: 200px; background: var(--gradient-2); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; position: relative; overflow: hidden; }
-.project-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg-card) 0%, transparent 50%); }
-.project-body { padding: 24px; }
-.project-type { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 8px; }
-.project-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
-.project-body p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; }
-.project-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--accent); transition: var(--transition); }
-.project-link:hover { gap: 10px; }
-.featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-.featured-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: var(--transition); display: flex; flex-direction: column; }
-.featured-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--shadow-glow); }
-.featured-shot { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--bg-secondary); }
-.featured-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.5s ease; }
-.featured-card:hover .featured-shot img { transform: scale(1.04); }
-.featured-shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,26,46,0.6) 0%, transparent 45%); pointer-events: none; }
-.featured-tag { position: absolute; top: 14px; left: 14px; z-index: 2; padding: 6px 12px; border-radius: 50px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.5px; background: rgba(108,99,255,0.9); color: #fff; backdrop-filter: blur(8px); }
-.featured-body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
-.featured-type { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 8px; }
-.featured-body h3 { font-size: 1.5rem; margin-bottom: 12px; }
-.featured-body p { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 20px; }
-.featured-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.featured-meta .skill-tag { font-size: 0.78rem; }
-.featured-actions { margin-top: auto; display: flex; gap: 14px; align-items: center; }
-.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-.testimonial-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: var(--transition); position: relative; }
-.testimonial-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-.testimonial-quote { font-size: 2.5rem; line-height: 1; color: var(--accent); opacity: 0.4; font-family: Georgia, serif; margin-bottom: 8px; }
-.testimonial-card p { font-size: 0.95rem; color: var(--text-secondary); font-style: italic; margin-bottom: 24px; }
-.testimonial-author { display: flex; align-items: center; gap: 14px; }
-.testimonial-avatar { width: 46px; height: 46px; min-width: 46px; border-radius: 50%; background: var(--gradient-1); display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; color: #fff; }
-.testimonial-author h4 { font-size: 0.95rem; margin-bottom: 2px; }
-.testimonial-author span { font-size: 0.82rem; color: var(--text-muted); }
-.edu-timeline { max-width: 700px; }
-.edu-item { padding: 32px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 20px; transition: var(--transition); border-left: 3px solid var(--accent); }
-.edu-item:hover { border-color: var(--accent); }
-.edu-item h3 { font-size: 1.15rem; margin-bottom: 4px; }
-.edu-item .edu-school { color: var(--accent); font-size: 0.95rem; margin-bottom: 8px; }
-.edu-item p { font-size: 0.88rem; color: var(--text-secondary); }
-.courses-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.course-tag { padding: 4px 12px; border-radius: 6px; font-size: 0.78rem; background: rgba(108,99,255,0.06); color: var(--text-secondary); border: 1px solid var(--border); }
-.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-.blog-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: var(--transition); }
-.blog-card:hover { transform: translateY(-4px); border-color: var(--accent); }
-.blog-date { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; }
-.blog-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
-.blog-card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-.contact-info-item { display: flex; align-items: flex-start; gap: 16px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 16px; }
-.contact-icon { width: 44px; height: 44px; min-width: 44px; border-radius: 10px; background: rgba(108,99,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
-.contact-info-item h4 { font-size: 0.95rem; margin-bottom: 2px; }
-.contact-info-item p { font-size: 0.88rem; color: var(--text-secondary); }
-.contact-form { display: flex; flex-direction: column; gap: 16px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.contact-form input, .contact-form textarea { width: 100%; padding: 14px 18px; border-radius: var(--radius-sm); background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary); font-family: var(--font); font-size: 0.9rem; transition: var(--transition); outline: none; }
-.contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
-.contact-form textarea { resize: vertical; min-height: 120px; }
-.footer { padding: 40px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.85rem; }
-.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
-.footer-links a { color: var(--text-secondary); transition: var(--transition); }
-.footer-links a:hover { color: var(--accent); }
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-  .nav-toggle { display: block; }
-  .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-secondary); padding: 24px; gap: 16px; border-bottom: 1px solid var(--border); }
-  .hero-stats { gap: 24px; }
-  .about-grid { grid-template-columns: 1fr; gap: 32px; }
-  .about-image { max-height: 300px; }
-  .projects-grid { grid-template-columns: 1fr; }
-  .featured-grid { grid-template-columns: 1fr; }
-  .contact-grid { grid-template-columns: 1fr; }
-  .form-row { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 2.2rem; }
-}
-.fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.fade-in.visible { opacity: 1; transform: translateY(0); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habiba Asghar | Custom CRM &amp; ERP Developer, Technical SEO</title>
+<meta name="description" content="Full-stack software engineer building custom CRM, ERP and booking systems, with technical SEO and business automation. See three working Saudi business platforms.">
+<link rel="canonical" href="https://habiba-ctrl1.github.io/habiba-portfolio/">
+<meta name="author" content="Habiba Asghar">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Habiba Asghar">
+<meta property="og:title" content="Habiba Asghar | Custom CRM &amp; ERP Developer, Technical SEO">
+<meta property="og:description" content="Full-stack software engineer building custom CRM, ERP and booking systems, with technical SEO and business automation. See three working Saudi business platforms.">
+<meta property="og:url" content="https://habiba-ctrl1.github.io/habiba-portfolio/">
+<meta property="og:image" content="https://habiba-ctrl1.github.io/habiba-portfolio/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6b2147">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t&&matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark'||t==='light')document.documentElement.dataset.theme=t})()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://habiba-ctrl1.github.io/habiba-portfolio/#habiba", "name": "Habiba Asghar", "url": "https://habiba-ctrl1.github.io/habiba-portfolio/", "jobTitle": "Full-Stack Software Engineer", "description": "Full-Stack Software Engineer | Custom CRM & ERP Development | Technical SEO & Business Automation", "email": "mailto:developwithhabiba@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Wazirabad", "addressRegion": "Punjab", "addressCountry": "PK"}, "knowsAbout": ["CRM development", "ERP development", "Booking systems", "Technical SEO", "Business process automation", "Next.js", "TypeScript", "PostgreSQL"], "sameAs": ["https://www.linkedin.com/in/habiba-asghar-759293308/", "https://www.fiverr.com/habibaasghar19", "https://www.facebook.com/share/187JfBX5dV/"]}, {"@type": "WebSite", "@id": "https://habiba-ctrl1.github.io/habiba-portfolio/#site", "url": "https://habiba-ctrl1.github.io/habiba-portfolio/", "name": "Habiba Asghar", "publisher": {"@id": "https://habiba-ctrl1.github.io/habiba-portfolio/#habiba"}}, {"@type": "Service", "name": "Custom CRM and ERP development", "provider": {"@id": "https://habiba-ctrl1.github.io/habiba-portfolio/#habiba"}, "areaServed": "Worldwide"}, {"@type": "Service", "name": "Booking platforms and customer portals", "provider": {"@id": "https://habiba-ctrl1.github.io/habiba-portfolio/#habiba"}, "areaServed": "Worldwide"}, {"@type": "Service", "name": "Technical SEO and organic growth", "provider": {"@id": "https://habiba-ctrl1.github.io/habiba-portfolio/#habiba"}, "areaServed": "Worldwide"}, {"@type": "Service", "name": "Business automation and integrations", "provider": {"@id": "https://habiba-ctrl1.github.io/habiba-portfolio/#habiba"}, "areaServed": "Worldwide"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you build a complete ERP?", "acceptedAnswer": {"@type": "Answer", "text": "I build ERP systems in modules. Enquiries, quotations, bookings, supplier records, invoicing, payments and profit reporting are modules I have already built. Inventory and HR would be new builds, so I would scope those with you first and price them separately."}}, {"@type": "Question", "name": "Who owns the code and the data?", "acceptedAnswer": {"@type": "Answer", "text": "You do. The code lives in your repository, the database runs under your account, and you receive written setup and handover notes."}}, {"@type": "Question", "name": "Do you use AI coding tools?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for speed. I decide the workflows, data model and business rules, and I test the result against how the business really operates before it goes live."}}, {"@type": "Question", "name": "Have you worked with businesses outside Saudi Arabia?", "acceptedAnswer": {"@type": "Answer", "text": "The three case studies here all serve the Saudi and Gulf market, in English and Arabic. The same enquiry, quote and booking workflow applies to service businesses elsewhere."}}, {"@type": "Question", "name": "What does a project cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the number of workflows, user roles and integrations. Choose a budget range in the enquiry form and I will tell you honestly what fits inside it."}}]}]}</script>
 </head>
 <body>
-
-<!-- ===== NAVBAR ===== -->
-<nav class="navbar" id="navbar">
-  <div class="container">
-    <a href="#" class="nav-logo">Habiba<span>.</span></a>
-    <div class="nav-links" id="navLinks">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">Habiba Asghar</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#crm">CRM and ERP</a>
+      <a href="#seo">SEO</a>
+      <a href="#process">Process</a>
       <a href="#about">About</a>
-      <a href="#featured">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#testimonials">Testimonials</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <a href="#contact" class="nav-cta">Hire Me</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </nav>
+    <button class="icon" id="theme" type="button" aria-label="Switch theme"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+    <a class="btn slim" href="#enquire">Start a project</a>
+    <button class="icon menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
   </div>
-</nav>
+</header>
+<main id="main">
 
-<!-- ===== HERO ===== -->
-<section class="hero" id="hero">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-badge"><span class="dot"></span> Open to Full-Time Remote Roles</div>
-      <h1>I'm <span class="gradient-text">Habiba Asghar</span>,<br>Full Stack Developer</h1>
-      <p>Full-Stack Software Engineer with 2+ years delivering 12+ production-grade web apps end-to-end — scalable CRM systems, high-performance Next.js frontends, and robust Node.js backends — for global clients across Australia, USA, India & Saudi Arabia.</p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn btn-primary">View My Work →</a>
-        <a href="#contact" class="btn btn-outline">Get In Touch</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><h3 class="gradient-text">12+</h3><p>Projects Delivered</p></div>
-        <div class="hero-stat"><h3 class="gradient-text">4+</h3><p>Countries Served</p></div>
-        <div class="hero-stat"><h3 class="gradient-text">2+</h3><p>Years Experience</p></div>
-      </div>
-    </div>
+<section class="hero wrap">
+  <div>
+    <h1>I build the software that runs enquiries, quotes and bookings</h1>
+    <p class="lede">I’m Habiba Asghar. I run three Saudi service businesses on systems I built, and I build custom CRM, ERP and booking software for companies that have outgrown WhatsApp and spreadsheets.</p>
+    <div class="acts"><a class="btn" href="#enquire">Start a project</a><a class="btn quiet" href="#work">See the case studies</a></div>
+    <p class="role">Full-stack software engineer. Custom CRM and ERP development, technical SEO and business automation.</p>
+  </div>
+  <div class="desk">
+    <header><h2>Try the lead desk</h2><p>This is the follow-up logic behind the Taxi Saudi Arabia back office. Move the clock and see who needs attention first.</p></header>
+    <div class="clock"><label for="clock"><span>Move time forward</span><output id="clockOut" for="clock">Today</output></label><input type="range" id="clock" min="0" max="10" value="0" step="1"></div>
+    <ul id="leads" aria-label="Leads in order of urgency"><li class="lead"><b>The demo needs JavaScript to run.</b></li></ul>
+    <footer>Sample enquiries, real rules. Leads travelling within three days jump the queue, and a sent price is chased the next day.</footer>
   </div>
 </section>
 
-<!-- ===== ABOUT ===== -->
-<section class="section" id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-image fade-in">
-        <div class="placeholder-avatar">HA</div>
-      </div>
-      <div class="about-text fade-in">
-        <div class="section-label">About Me</div>
-        <h2 class="section-title">Building Digital <span class="gradient-text">Experiences</span> That Matter</h2>
-        <p>I'm a results-driven Full Stack Developer and SEO Engineer with 2+ years of hands-on experience building production-grade web applications for international clients. I architect scalable CRM systems, high-performance Next.js/React frontends, and robust Node.js backends — owning every project end-to-end and shipping independently.</p>
-        <p>I've delivered 12+ projects across security, automotive, healthcare, energy, SaaS, and event management — combining enterprise-level engineering with deep technical SEO to build digital products that rank, convert, and scale.</p>
-        <div class="about-info">
-          <div class="about-info-item"><strong>📍</strong> Wazirabad, Pakistan</div>
-          <div class="about-info-item"><strong>🎓</strong> Software Engineering</div>
-          <div class="about-info-item"><strong>✉️</strong> developwithhabiba@gmail.com</div>
-          <div class="about-info-item"><strong>💼</strong> Full Stack Developer</div>
-        </div>
-      </div>
-    </div>
+<section class="block" id="work"><div class="wrap">
+  <h2>Three businesses, running on software I built</h2>
+  <p class="lede">These are my own ventures, operated remotely from Pakistan with transport and event partners in Saudi Arabia. Every tool below exists because the business needed it.</p>
+
+  <article class="case">
+    <a class="shot" href="work/taxi-saudi-arabia.html"><img src="assets/img/taxi-saudi-arabia.webp" srcset="assets/img/taxi-saudi-arabia-720.webp 720w, assets/img/taxi-saudi-arabia.webp 1373w" sizes="(max-width:960px) 92vw, 620px" width="1373" height="868" alt="Taxi Saudi Arabia homepage with a booking call to action beside a black Mercedes S-Class" loading="lazy" decoding="async"></a>
+    <div><h3>Taxi Saudi Arabia</h3>
+    <p>A bilingual booking website joined to a private operations system: lead inbox, quotation versions, driver and partner assignment, invoices, payments and profit.</p>
+    <p class="proof">113,190 Google impressions and 2,661 clicks in 90 days, to 18 December 2026</p>
+    <p class="links"><a href="work/taxi-saudi-arabia.html">Read the Taxi Saudi Arabia case study</a></p></div>
+  </article>
+
+  <article class="case">
+    <a class="shot" href="work/ridesaudi.html"><img src="assets/img/ridesaudi.webp" srcset="assets/img/ridesaudi-720.webp 720w, assets/img/ridesaudi.webp 1373w" sizes="(max-width:960px) 92vw, 620px" width="1373" height="868" alt="RideSaudi homepage with a quote form over the Riyadh skyline at dusk" loading="lazy" decoding="async"></a>
+    <div><h3>RideSaudi</h3>
+    <p>Private transfers and heavy transport, with a CRM that turns a pasted WhatsApp chat into a booking and keeps a full record for every partner company.</p>
+    <p class="proof">More than 300 automated tests covering quotes, bookings and lead handling</p>
+    <p class="links"><a href="work/ridesaudi.html">Read the RideSaudi case study</a></p></div>
+  </article>
+
+  <article class="case">
+    <a class="shot" href="work/saudi-event-management.html"><img src="assets/img/saudi-event-management.webp" srcset="assets/img/saudi-event-management-720.webp 720w, assets/img/saudi-event-management.webp 1373w" sizes="(max-width:960px) 92vw, 620px" width="1373" height="770" alt="Saudi Event Management homepage with a consultation form over a floral event backdrop" loading="lazy" decoding="async"></a>
+    <div><h3>Saudi Event Management</h3>
+    <p>A platform that matches event clients with vendors, backed by a deal pipeline, vendor scoring, quotations and an AI assistant that knows the sales playbook.</p>
+    <p class="proof">Nine-stage deal pipeline with a recorded reason for every lost deal</p>
+    <p class="links"><a href="work/saudi-event-management.html">Read the Saudi Event Management case study</a></p></div>
+  </article>
+</div></section>
+
+<section class="block" id="crm"><div class="wrap">
+  <h2>CRM and ERP modules already in use</h2>
+  <p class="lede">Most service companies need the same chain: capture the enquiry, price it, confirm it, deliver it, get paid. This is how each part works in the systems I have built.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="CRM and ERP modules by project"><table class="matrix">
+    <thead><tr><th scope="col">Module</th><th scope="col">Taxi Saudi Arabia</th><th scope="col">RideSaudi</th><th scope="col">Saudi Event Management</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Enquiries</th><td>Inbox fed by web forms, email and pasted messages</td><td>Validated forms with missing-detail checks</td><td>Enquiries sorted by type of service</td></tr>
+    <tr><th scope="row">Quotations</th><td>Every version kept, with what was sent and when</td><td>PDF quotations and receipts</td><td>Quote builder with email sending</td></tr>
+    <tr><th scope="row">Suppliers</th><td>Partner rates, rides and settlements</td><td>Partner records, documents, areas and vehicles</td><td>Vendor scoring, coverage and duplicate checks</td></tr>
+    <tr><th scope="row">Money</th><td>Invoices, payments and profit per booking</td><td>Receipts and money view</td><td>Finance records per deal</td></tr>
+    <tr><th scope="row">Follow-up</th><td>Next action worked out for every lead</td><td>Automatic ride reminders</td><td>Follow-up digest and meetings</td></tr>
+    <tr><th scope="row">Control</th><td>Separate access for admin, vendor and supplier</td><td>Admin login and audit log</td><td>Admin-only routes and activity log</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="block" id="services"><div class="wrap">
+  <h2>What you can hire me for</h2>
+  <ul class="offers">
+    <li><h3>Custom CRM and ERP development</h3><p>One system for leads, customers, quotations, orders, suppliers, invoices and reports, with the right access for each person.</p><p class="fit">Fits companies running sales from WhatsApp, email and Excel.</p></li>
+    <li><h3>Booking platforms and customer portals</h3><p>A website that takes enquiries or bookings and passes them straight into the system your team works from.</p><p class="fit">Fits transport, logistics, events, travel, clinics and property.</p></li>
+    <li><h3>Technical SEO and organic growth</h3><p>Audit, site structure, page templates, structured data, Arabic and English versions, and monthly decisions based on Search Console.</p><p class="fit">Fits service businesses that depend too heavily on paid leads.</p></li>
+    <li><h3>Business automation and integrations</h3><p>Follow-up reminders, document generation, email capture, reporting and connections between the tools you already pay for.</p><p class="fit">Fits teams that retype the same details every day.</p></li>
+  </ul>
+</div></section>
+
+<section class="block" id="seo"><div class="wrap seo">
+  <div>
+    <h2>SEO that is built into the product</h2>
+    <p class="lede">Because I write the code, search is part of the data model and not a plugin added at the end. On Taxi Saudi Arabia, average weekly impressions rose 73% between the first and last four weeks shown.</p>
+    <ul class="plain">
+      <li>Route, city, airport and service pages built from structured data</li>
+      <li>English and Arabic page pairs with right-to-left layout</li>
+      <li>Schema for services, breadcrumbs, FAQs and offers</li>
+      <li>WhatsApp clicks traced back to the page that earned them</li>
+    </ul>
   </div>
-</section>
+  <figure class="chart">
+  <figcaption>Weekly Google impressions, taxisaudiarabia.com</figcaption>
+  <p class="small">Weeks beginning 26 September to 12 December 2026. Source: Google Search Console.</p>
+  <div class="bars"><button type="button" style="--h:19.5%" data-t="Week of 26 Sep: 2,931 impressions, 38 clicks" aria-label="Week of 26 Sep: 2,931 impressions, 38 clicks"><i></i><span>2,931</span></button><button type="button" style="--h:29.4%" data-t="Week of 3 Oct: 4,408 impressions, 111 clicks" aria-label="Week of 3 Oct: 4,408 impressions, 111 clicks"><i></i></button><button type="button" style="--h:75.4%" data-t="Week of 10 Oct: 11,303 impressions, 643 clicks" aria-label="Week of 10 Oct: 11,303 impressions, 643 clicks"><i></i></button><button type="button" style="--h:57.7%" data-t="Week of 17 Oct: 8,662 impressions, 363 clicks" aria-label="Week of 17 Oct: 8,662 impressions, 363 clicks"><i></i></button><button type="button" style="--h:49.2%" data-t="Week of 24 Oct: 7,375 impressions, 254 clicks" aria-label="Week of 24 Oct: 7,375 impressions, 254 clicks"><i></i></button><button type="button" style="--h:61.9%" data-t="Week of 31 Oct: 9,286 impressions, 235 clicks" aria-label="Week of 31 Oct: 9,286 impressions, 235 clicks"><i></i></button><button type="button" style="--h:68.3%" data-t="Week of 7 Nov: 10,248 impressions, 218 clicks" aria-label="Week of 7 Nov: 10,248 impressions, 218 clicks"><i></i></button><button type="button" style="--h:63.9%" data-t="Week of 14 Nov: 9,581 impressions, 169 clicks" aria-label="Week of 14 Nov: 9,581 impressions, 169 clicks"><i></i></button><button type="button" style="--h:69.4%" data-t="Week of 21 Nov: 10,413 impressions, 144 clicks" aria-label="Week of 21 Nov: 10,413 impressions, 144 clicks"><i></i></button><button type="button" style="--h:73.0%" data-t="Week of 28 Nov: 10,950 impressions, 159 clicks" aria-label="Week of 28 Nov: 10,950 impressions, 159 clicks"><i></i></button><button type="button" style="--h:80.2%" data-t="Week of 5 Dec: 12,025 impressions, 140 clicks" aria-label="Week of 5 Dec: 12,025 impressions, 140 clicks"><i></i></button><button type="button" style="--h:92.8%" data-t="Week of 12 Dec: 13,925 impressions, 152 clicks" aria-label="Week of 12 Dec: 13,925 impressions, 152 clicks"><i></i><span>13,925</span></button></div>
+  <div class="xaxis" aria-hidden="true"><span>26 Sep</span><span>12 Dec</span></div>
+  <p class="tip" id="tip" aria-live="polite">Select a week to see its impressions and clicks.</p>
+  <details><summary>Show the numbers as a table</summary><div class="scroll" style="margin-top:0"><table class="data"><thead><tr><th scope="col">Week of</th><th scope="col">Impressions</th><th scope="col">Clicks</th></tr></thead><tbody><tr><td>26 Sep</td><td>2,931</td><td>38</td></tr><tr><td>3 Oct</td><td>4,408</td><td>111</td></tr><tr><td>10 Oct</td><td>11,303</td><td>643</td></tr><tr><td>17 Oct</td><td>8,662</td><td>363</td></tr><tr><td>24 Oct</td><td>7,375</td><td>254</td></tr><tr><td>31 Oct</td><td>9,286</td><td>235</td></tr><tr><td>7 Nov</td><td>10,248</td><td>218</td></tr><tr><td>14 Nov</td><td>9,581</td><td>169</td></tr><tr><td>21 Nov</td><td>10,413</td><td>144</td></tr><tr><td>28 Nov</td><td>10,950</td><td>159</td></tr><tr><td>5 Dec</td><td>12,025</td><td>140</td></tr><tr><td>12 Dec</td><td>13,925</td><td>152</td></tr></tbody></table></div></details>
+</figure>
+</div></section>
 
-<!-- ===== FEATURED WORK ===== -->
-<section class="section" id="featured" style="background:var(--bg-secondary)">
-  <div class="container">
-    <div class="section-label">Featured Work</div>
-    <h2 class="section-title">Hero <span class="gradient-text">Projects</span></h2>
-    <p class="section-subtitle">Two flagship full-stack builds — from a real-time fare engine to an enterprise CRM dashboard — architected, built, and deployed solo for clients in Saudi Arabia and Australia.</p>
-    <div class="featured-grid">
+<section class="block" id="process"><div class="wrap">
+  <h2>How a project runs</h2>
+  <ol class="steps">
+    <li><h3>Map the work</h3><p>You show me how an enquiry becomes a paid job today, including the messy parts.</p></li>
+    <li><h3>Agree the scope</h3><p>You get a written plan with modules, user roles, price and delivery dates before any code.</p></li>
+    <li><h3>Build in stages</h3><p>You use a working version early and we correct it while changes are still cheap.</p></li>
+    <li><h3>Launch and hand over</h3><p>Data moved, staff shown how to use it, backups set up and documentation in your hands.</p></li>
+  </ol>
+</div></section>
 
-      <div class="featured-card fade-in">
-        <div class="featured-shot">
-          <span class="featured-tag">Saudi Arabia</span>
-          <img src="https://image.thum.io/get/width/900/crop/700/https://taxisaudiarabia.com/" alt="Taxi Saudi Arabia platform screenshot" loading="lazy">
-        </div>
-        <div class="featured-body">
-          <div class="featured-type">Multilingual Taxi Marketplace</div>
-          <h3>Taxi Saudi Arabia</h3>
-          <p>Architected and shipped a luxury multilingual (EN / AR / UR) taxi marketplace featuring a real-time fare calculator, route management, and fleet CRM — engineered for ZATCA VAT compliance and fully responsive across every device.</p>
-          <div class="featured-meta">
-            <span class="skill-tag">Next.js</span><span class="skill-tag">Node.js</span>
-            <span class="skill-tag">PostgreSQL</span><span class="skill-tag">Dynamic Pricing</span>
-            <span class="skill-tag">Multilingual</span>
-          </div>
-          <div class="featured-actions">
-            <a href="https://taxisaudiarabia.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Live Site →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="featured-card fade-in">
-        <div class="featured-shot">
-          <span class="featured-tag">Australia</span>
-          <img src="https://image.thum.io/get/width/900/crop/700/https://metroguards.com.au/" alt="Metro Guards platform screenshot" loading="lazy">
-        </div>
-        <div class="featured-body">
-          <div class="featured-type">Security Services Platform</div>
-          <h3>Metro Guards</h3>
-          <p>Built an enterprise security-services platform end-to-end — booking system, custom CRM dashboard, and admin management panel. Delivered entirely solo across backend, frontend, and deployment.</p>
-          <div class="featured-meta">
-            <span class="skill-tag">Next.js</span><span class="skill-tag">CRM Dashboard</span>
-            <span class="skill-tag">Booking System</span><span class="skill-tag">Admin Panel</span>
-            <span class="skill-tag">REST APIs</span>
-          </div>
-          <div class="featured-actions">
-            <a href="https://metroguards.com.au/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Live Site →</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
+<section class="block" id="about"><div class="wrap about">
+  <div>
+    <h2>Engineer and operator</h2>
+    <p>I answer the enquiries, negotiate with suppliers and send the quotations in my own businesses. When a step was slow or a lead was forgotten, I wrote software to fix it.</p>
+    <p>That is what I bring to a client project. I will ask who follows up, what happens when a supplier cancels and how you know which jobs made money, because those answers decide whether the system gets used.</p>
+    <p>I am also completing a computer science degree, so the engineering is grounded in databases, algorithms, networks and security as well as daily practice.</p>
   </div>
-</section>
+  <dl class="facts">
+    <div><dt>Current work</dt><dd>Founder and engineer at Taxi Saudi Arabia, RideSaudi and Saudi Event Management</dd></div>
+    <div><dt>Education</dt><dd>BS Computer Science, International Institute of Science, Arts and Technology. Expected 2027</dd></div>
+    <div><dt>Frontend</dt><dd>TypeScript, React, Next.js, Tailwind CSS, HTML and CSS</dd></div>
+    <div><dt>Backend</dt><dd>Node.js, PostgreSQL, Supabase, Prisma, Drizzle, REST APIs</dd></div>
+    <div><dt>Search</dt><dd>Technical SEO, Search Console, structured data, keyword research, multilingual SEO</dd></div>
+    <div><dt>Location</dt><dd>Wazirabad, Pakistan (UTC+5). Working remotely</dd></div>
+  </dl>
+</div></section>
 
-<!-- ===== SKILLS ===== -->
-<section class="section" id="skills">
-  <div class="container">
-    <div class="section-label">Technical Expertise</div>
-    <h2 class="section-title">Skills & <span class="gradient-text">Technologies</span></h2>
-    <p class="section-subtitle">Full-spectrum capabilities spanning frontend design, backend architecture, cloud deployment, and comprehensive SEO strategies.</p>
-    <div class="skills-grid">
-      <div class="skill-card fade-in">
-        <div class="skill-card-icon">⚡</div>
-        <h3>Frontend Development</h3>
-        <p>Building responsive, accessible, high-performance user interfaces.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">React.js</span><span class="skill-tag">Next.js</span>
-          <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span>
-          <span class="skill-tag">JavaScript</span><span class="skill-tag">TypeScript</span>
-          <span class="skill-tag">Tailwind CSS</span>
-        </div>
-      </div>
-      <div class="skill-card fade-in">
-        <div class="skill-card-icon">🔧</div>
-        <h3>Backend Development</h3>
-        <p>Scalable server-side applications, REST APIs, and microservices.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Node.js</span><span class="skill-tag">Express.js</span>
-          <span class="skill-tag">REST APIs</span><span class="skill-tag">GraphQL</span>
-          <span class="skill-tag">Authentication</span><span class="skill-tag">Middleware</span>
-        </div>
-      </div>
-      <div class="skill-card fade-in">
-        <div class="skill-card-icon">🗄️</div>
-        <h3>Database & Cloud</h3>
-        <p>Database design, optimization, and cloud infrastructure management.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">MongoDB</span><span class="skill-tag">PostgreSQL</span>
-          <span class="skill-tag">MySQL</span><span class="skill-tag">Firebase</span>
-          <span class="skill-tag">Vercel</span><span class="skill-tag">AWS</span>
-        </div>
-      </div>
-      <div class="skill-card fade-in">
-        <div class="skill-card-icon">🏗️</div>
-        <h3>CRM & Enterprise Systems</h3>
-        <p>Custom CRM dashboards, admin panels, and business workflow tools.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">CRM Development</span><span class="skill-tag">Admin Dashboards</span>
-          <span class="skill-tag">Booking Systems</span><span class="skill-tag">Quote Engines</span>
-        </div>
-      </div>
-      <div class="skill-card fade-in">
-        <div class="skill-card-icon">📈</div>
-        <h3>Search Engine Optimization</h3>
-        <p>Data-driven SEO that ranks and converts — from technical audits to Core Web Vitals and structured data.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Technical SEO</span><span class="skill-tag">On-Page / Off-Page</span>
-          <span class="skill-tag">Core Web Vitals</span><span class="skill-tag">Schema Markup</span>
-          <span class="skill-tag">Lighthouse 90+</span><span class="skill-tag">Keyword Research</span>
-        </div>
-      </div>
-      <div class="skill-card fade-in">
-        <div class="skill-card-icon">🔐</div>
-        <h3>Computer Science Core</h3>
-        <p>Strong computer science fundamentals with deep theoretical knowledge.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">DSA</span><span class="skill-tag">OOP</span>
-          <span class="skill-tag">OS</span><span class="skill-tag">Computer Networks</span>
-          <span class="skill-tag">Info Security</span><span class="skill-tag">AI</span>
-        </div>
-      </div>
-      <div class="skill-card fade-in">
-        <div class="skill-card-icon">🧠</div>
-        <h3>Advanced Computing</h3>
-        <p>Specialized knowledge in advanced CS domains and emerging tech.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Compiler Design</span><span class="skill-tag">Automata Theory</span>
-          <span class="skill-tag">Parallel Computing</span><span class="skill-tag">Cloud Computing</span>
-          <span class="skill-tag">Software Engineering</span>
-        </div>
-      </div>
-    </div>
+<section class="block" id="faq"><div class="wrap prose">
+  <h2>Questions clients ask</h2>
+  <div><details><summary>Can you build a complete ERP?</summary><p>I build ERP systems in modules. Enquiries, quotations, bookings, supplier records, invoicing, payments and profit reporting are modules I have already built. Inventory and HR would be new builds, so I would scope those with you first and price them separately.</p></details><details><summary>Who owns the code and the data?</summary><p>You do. The code lives in your repository, the database runs under your account, and you receive written setup and handover notes.</p></details><details><summary>Do you use AI coding tools?</summary><p>Yes, for speed. I decide the workflows, data model and business rules, and I test the result against how the business really operates before it goes live.</p></details><details><summary>Have you worked with businesses outside Saudi Arabia?</summary><p>The three case studies here all serve the Saudi and Gulf market, in English and Arabic. The same enquiry, quote and booking workflow applies to service businesses elsewhere.</p></details><details><summary>What does a project cost?</summary><p>It depends on the number of workflows, user roles and integrations. Choose a budget range in the enquiry form and I will tell you honestly what fits inside it.</p></details></div>
+</div></section>
+
+<section class="enquire" id="enquire"><div class="wrap">
+  <div>
+    <h2>Tell me what is slowing your business down</h2>
+    <p class="lede">A few details are enough. I will reply with questions or a suggested first step, and I will say so if custom software is not the right answer.</p>
+    <ul class="direct">
+      <li>Email: <a href="mailto:developwithhabiba@gmail.com">developwithhabiba@gmail.com</a></li>
+      <li>WhatsApp: <a href="https://wa.me/923064222367">+92 306 4222367</a></li>
+      <li>LinkedIn: <a href="https://www.linkedin.com/in/habiba-asghar-759293308/">Habiba Asghar</a></li>
+    </ul>
   </div>
-</section>
+  <form id="enquiry" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="86973717-47f1-410c-9ab5-7e771082893c">
+    <input type="hidden" name="subject" value="New project enquiry from portfolio">
+    <input type="hidden" name="redirect" value="https://habiba-ctrl1.github.io/habiba-portfolio/#enquire">
+    <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><label for="f-name">Your name</label><input id="f-name" name="name" data-label="your name" autocomplete="name" required></div>
+    <div><label for="f-email">Work email</label><input id="f-email" name="email" data-label="a valid email" type="email" autocomplete="email" required></div>
+    <div><label for="f-company">Company or website <span>(optional)</span></label><input id="f-company" name="company" autocomplete="organization"></div>
+    <div><label for="f-type">Type of business</label><select id="f-type" name="business_type" data-label="type of business" required><option value="">Choose one</option><option>Transport or logistics</option><option>Events or hospitality</option><option>Travel or tourism</option><option>Real estate or construction</option><option>Clinic or healthcare</option><option>Manufacturing or trading</option><option>Professional services</option><option>Startup or SaaS</option><option>Other</option></select></div>
+    <div class="full"><label for="f-need">What do you need?</label><select id="f-need" name="service" data-label="what you need" required><option value="">Choose one</option><option>Custom CRM or ERP</option><option>Booking platform or customer portal</option><option>Technical SEO and organic growth</option><option>Automation and integrations</option><option>Full website and business system</option><option>A full-time or contract role</option><option>Not sure yet</option></select></div>
+    <div><label for="f-budget">Budget in USD</label><select id="f-budget" name="budget" data-label="budget" required><option value="">Choose a range</option><option>Under $1,000</option><option>$1,000 to $2,500</option><option>$2,500 to $5,000</option><option>$5,000 to $10,000</option><option>Over $10,000</option><option>Not decided yet</option></select></div>
+    <div><label for="f-time">When do you want to start?</label><select id="f-time" name="timeline" data-label="start time" required><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In one to three months</option><option>Just planning</option></select></div>
+    <div class="full"><label for="f-msg">How do you handle this work today, and what should change?</label><textarea id="f-msg" name="message" data-label="how the work is handled today" required></textarea></div>
+    <div class="full"><button class="btn" type="submit">Send project enquiry</button></div>
+    <p class="status full" id="status" role="status" tabindex="-1"></p>
+  </form>
+</div></section>
 
-<!-- ===== PROJECTS ===== -->
-<section class="section" id="projects" style="background:var(--bg-secondary)">
-  <div class="container">
-    <div class="section-label">Portfolio</div>
-    <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-    <p class="section-subtitle">Production-grade applications architected, built, and deployed end-to-end for real clients across Australia, USA, India & Saudi Arabia — frontend, backend, and CRM.</p>
-    <div class="projects-grid">
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">🛡️</div>
-        <div class="project-body">
-          <div class="project-type">Security Industry · Australia</div>
-          <h3>Metro Guards</h3>
-          <p>Built a full-stack security-services platform solo — booking system, custom CRM dashboard, and admin panel, from backend to deployment.</p>
-          <a href="https://metroguards.com.au/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">🚕</div>
-        <div class="project-body">
-          <div class="project-type">Taxi Marketplace · Saudi Arabia</div>
-          <h3>Taxi Saudi Arabia</h3>
-          <p>Architected a multilingual (EN/AR/UR) taxi marketplace with a real-time fare calculator, route management, fleet CRM, and ZATCA VAT compliance.</p>
-          <a href="https://taxisaudiarabia.com/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">🚗</div>
-        <div class="project-body">
-          <div class="project-type">Chauffeur Services · Australia</div>
-          <h3>Executive Fleet</h3>
-          <p>Engineered a premium chauffeur fleet-management system with a real-time booking engine, customer portal, and backend CRM.</p>
-          <a href="https://executivefleet.com.au/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">🚘</div>
-        <div class="project-body">
-          <div class="project-type">Chauffeur Services · Australia</div>
-          <h3>MEL Chauffeurs</h3>
-          <p>Developed a Melbourne chauffeur service with advanced ride booking, dynamic quote generation, and a full backend CRM.</p>
-          <a href="https://melchauffeurs.com.au/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">🏎️</div>
-        <div class="project-body">
-          <div class="project-type">Transportation · Australia</div>
-          <h3>Chauffeur Top</h3>
-          <p>Built an end-to-end chauffeur platform powered by a dynamic pricing engine, fleet management, and customer CRM.</p>
-          <a href="https://chauffeurtop.com.au/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">🏢</div>
-        <div class="project-body">
-          <div class="project-type">Multi-Service Group · Australia</div>
-          <h3>JS Choice Group</h3>
-          <p>Delivered a corporate multi-service group website with integrated service management and a streamlined inquiry system.</p>
-          <a href="https://jschoicegroup.com.au/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">🌿</div>
-        <div class="project-body">
-          <div class="project-type">Environmental · Australia</div>
-          <h3>Pure Planet</h3>
-          <p>Built an eco-focused platform with service booking, an environmental solutions showcase, and a CRM backend.</p>
-          <a href="https://pureplanet.net.au/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">📈</div>
-        <div class="project-body">
-          <div class="project-type">SaaS Platform · Global</div>
-          <h3>SalesConvert</h3>
-          <p>Engineered a sales-conversion SaaS platform with an analytics dashboard, lead-management pipeline, and automation tools.</p>
-          <a href="https://www.salesconvert.io/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">🏗️</div>
-        <div class="project-body">
-          <div class="project-type">Construction · Australia</div>
-          <h3>Linarc</h3>
-          <p>Developed a construction-industry platform with project-management tools, a quote system, and an admin dashboard.</p>
-          <a href="https://linarc.com.au/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">💪</div>
-        <div class="project-body">
-          <div class="project-type">Health & Fitness · Australia</div>
-          <h3>Vitality Health Club</h3>
-          <p>Built a health-club platform with membership management, class booking, and a member CRM portal.</p>
-          <a href="https://vitalityhealthclub.com.au/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">☀️</div>
-        <div class="project-body">
-          <div class="project-type">Solar Energy · India</div>
-          <h3>Solarium Energy</h3>
-          <p>Built a solar-energy site with an interactive service calculator, inquiry system, and full admin management panel.</p>
-          <a href="https://solariumenergy.in/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">🎨</div>
-        <div class="project-body">
-          <div class="project-type">Glass Design · USA</div>
-          <h3>Artistic Glass NY</h3>
-          <p>Developed an artistic-glass showroom with a gallery, custom order system, and full quote-management CRM.</p>
-          <a href="https://artisticglassny.com/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="project-thumb">🎪</div>
-        <div class="project-body">
-          <div class="project-type">Event Management · Saudi Arabia</div>
-          <h3>Saudi Event Management</h3>
-          <p>Built a luxury event-management platform with a vendor marketplace, booking CRM, and admin dashboard.</p>
-          <a href="https://saudieventmanagement.com/" target="_blank" rel="noopener noreferrer" class="project-link">Visit Site →</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== TESTIMONIALS ===== -->
-<section class="section" id="testimonials">
-  <div class="container">
-    <div class="section-label">Testimonials</div>
-    <h2 class="section-title">What Clients <span class="gradient-text">Say</span></h2>
-    <p class="section-subtitle">Feedback from clients I've partnered with on production web applications and CRM systems.</p>
-    <!-- NOTE: Placeholder quotes — replace the text, names, roles, and company with real client feedback. -->
-    <div class="testimonials-grid">
-
-      <div class="testimonial-card fade-in">
-        <div class="testimonial-quote">"</div>
-        <p>Habiba delivered our platform end-to-end and on time. The booking system and dashboard work exactly as we needed, and communication was clear throughout. [Placeholder — replace with real quote.]</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">C1</div>
-          <div>
-            <h4>Client Name</h4>
-            <span>Role · Company</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonial-card fade-in">
-        <div class="testimonial-quote">"</div>
-        <p>The CRM she built streamlined our entire workflow. Clean code, thoughtful architecture, and she handled both frontend and backend without a hitch. [Placeholder — replace with real quote.]</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">C2</div>
-          <div>
-            <h4>Client Name</h4>
-            <span>Role · Company</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonial-card fade-in">
-        <div class="testimonial-quote">"</div>
-        <p>Professional, reliable, and genuinely skilled. Our site's performance and SEO improved noticeably after launch. Would absolutely work with her again. [Placeholder — replace with real quote.]</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">C3</div>
-          <div>
-            <h4>Client Name</h4>
-            <span>Role · Company</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===== EDUCATION ===== -->
-<section class="section" id="education" style="background:var(--bg-secondary)">
-  <div class="container">
-    <div class="section-label">Education</div>
-    <h2 class="section-title">Academic <span class="gradient-text">Background</span></h2>
-    <p class="section-subtitle">Pursuing a Bachelor's in Computer Science with comprehensive coursework across core and advanced CS domains.</p>
-    <div class="edu-timeline">
-      <div class="edu-item fade-in">
-        <h3>Bachelor of Science in Computer Science (BSCS)</h3>
-        <p class="edu-school">2023 – Expected 2027 · Currently Enrolled</p>
-        <p>Comprehensive study of computer science fundamentals and advanced topics with hands-on project-based learning.</p>
-        <div class="courses-wrap">
-          <span class="course-tag">Software Engineering</span>
-          <span class="course-tag">Data Structures & Algorithms</span>
-          <span class="course-tag">Object-Oriented Programming</span>
-          <span class="course-tag">Database Systems</span>
-          <span class="course-tag">Advanced Databases</span>
-          <span class="course-tag">Computer Networks</span>
-          <span class="course-tag">Information Security</span>
-          <span class="course-tag">Artificial Intelligence</span>
-          <span class="course-tag">Theory of Automata</span>
-          <span class="course-tag">Compiler Construction</span>
-          <span class="course-tag">Parallel & Distributed Computing</span>
-          <span class="course-tag">Mobile App Development</span>
-          <span class="course-tag">Web Development</span>
-          <span class="course-tag">Cloud Computing</span>
-          <span class="course-tag">Programming Fundamentals</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== BLOG ===== -->
-<section class="section" id="blog">
-  <div class="container">
-    <div class="section-label">Insights</div>
-    <h2 class="section-title">Blog & <span class="gradient-text">Thoughts</span></h2>
-    <p class="section-subtitle">Sharing knowledge and lessons learned from building production-grade applications.</p>
-    <div class="blog-grid">
-      <div class="blog-card fade-in">
-        <div class="blog-date">2026 · Full Stack</div>
-        <h3>How I Built 12+ Production Websites</h3>
-        <p>My journey from learning programming fundamentals to delivering enterprise-grade web applications for clients across 4 countries.</p>
-        <a href="#" class="project-link">Read More →</a>
-      </div>
-      <div class="blog-card fade-in">
-        <div class="blog-date">2026 · Architecture</div>
-        <h3>Building Scalable CRM Systems with Next.js & Node.js</h3>
-        <p>A deep dive into architecting custom CRM solutions — from database design to real-time dashboards and role-based access.</p>
-        <a href="#" class="project-link">Read More →</a>
-      </div>
-      <div class="blog-card fade-in">
-        <div class="blog-date">2026 · Career</div>
-        <h3>Why Computer Science Theory Matters for Real-World Development</h3>
-        <p>How knowledge of automata theory, compiler design, and algorithms translates into better engineering decisions.</p>
-        <a href="#" class="project-link">Read More →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CONTACT ===== -->
-<section class="section" id="contact" style="background:var(--bg-secondary)">
-  <div class="container">
-    <div class="section-label">Get In Touch</div>
-    <h2 class="section-title">Let's Work <span class="gradient-text">Together</span></h2>
-    <p class="section-subtitle">Have a project in mind? Let's discuss how I can help bring your vision to life.</p>
-    <div class="contact-grid">
-      <div>
-        <div class="contact-info-item fade-in">
-          <div class="contact-icon">✉️</div>
-          <div><h4>Email</h4><p><a href="mailto:developwithhabiba@gmail.com">developwithhabiba@gmail.com</a></p></div>
-        </div>
-        <div class="contact-info-item fade-in">
-          <div class="contact-icon">📱</div>
-          <div><h4>WhatsApp</h4><p><a href="https://wa.me/923064222367" target="_blank" rel="noopener noreferrer">+92 306 4222367</a></p></div>
-        </div>
-        <div class="contact-info-item fade-in">
-          <div class="contact-icon">👤</div>
-          <div><h4>Facebook</h4><p><a href="https://www.facebook.com/share/187JfBX5dV/" target="_blank" rel="noopener noreferrer">Habiba Asghar</a></p></div>
-        </div>
-        <div class="contact-info-item fade-in">
-          <div class="contact-icon">📍</div>
-          <div><h4>Location</h4><p>Wazirabad, Pakistan</p></div>
-        </div>
-        <div class="contact-info-item fade-in">
-          <div class="contact-icon">💼</div>
-          <div><h4>Specialization</h4><p>Full Stack Development · CRM Systems · Next.js</p></div>
-        </div>
-        <div class="contact-info-item fade-in">
-          <div class="contact-icon">🌍</div>
-          <div><h4>Clients From</h4><p>Australia · USA · India · Saudi Arabia</p></div>
-        </div>
-      </div>
-      <form class="contact-form fade-in" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-        <!-- Web3Forms config -->
-        <input type="hidden" name="access_key" value="86973717-47f1-410c-9ab5-7e771082893c">
-        <input type="hidden" name="subject" value="New Portfolio Contact Message!">
-        <input type="hidden" name="redirect" value="https://habiba-ctrl1.github.io/habiba-portfolio/#contact">
-        <input type="checkbox" name="botcheck" style="display: none;">
-        <div class="form-row">
-          <input type="text" name="name" placeholder="Your Name" required>
-          <input type="email" name="email" placeholder="Your Email" required>
-        </div>
-        <input type="text" name="subject" placeholder="Subject">
-        <textarea name="message" placeholder="Tell me about your project..." rows="5" required></textarea>
-        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message →</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-links">
-      <a href="#about">About</a>
-      <a href="#featured">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#testimonials">Testimonials</a>
-      <a href="#contact">Contact</a>
-      <a href="https://www.facebook.com/share/187JfBX5dV/" target="_blank" rel="noopener noreferrer">Facebook</a>
-    </div>
-    <p>© 2026 Habiba Asghar. All rights reserved. Built with ❤️</p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>© 2026 Habiba Asghar, Wazirabad, Pakistan</p>
+    <nav aria-label="Footer">
+      <a href="work/taxi-saudi-arabia.html">Taxi Saudi Arabia</a>
+      <a href="work/ridesaudi.html">RideSaudi</a>
+      <a href="work/saudi-event-management.html">Saudi Event Management</a>
+      <a href="https://www.linkedin.com/in/habiba-asghar-759293308/">LinkedIn</a>
+      <a href="https://www.fiverr.com/habibaasghar19">Fiverr</a>
+      <a href="https://www.facebook.com/share/187JfBX5dV/">Facebook</a>
+    </nav>
   </div>
 </footer>
-
-<script>
-// Navbar scroll effect
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 50);
-});
-
-// Mobile nav toggle
-document.getElementById('navToggle').addEventListener('click', () => {
-  document.getElementById('navLinks').classList.toggle('active');
-});
-
-// Close mobile nav on link click
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    document.getElementById('navLinks').classList.remove('active');
-  });
-});
-
-// Scroll animations
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-</script>
-
+<script src="site.js" defer></script>
 </body>
 </html>
