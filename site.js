@@ -80,6 +80,60 @@
     draw();
   }
 
+  // Chat-to-booking demo. A short version of the idea behind the RideSaudi parser: the latest detail wins.
+  var chatIn = $('#chatIn');
+  if (chatIn) {
+    var samples = [
+      'Assalam o alaikum, need pickup from Jeddah Airport to Makkah on 14 January\nWe land at 3:30 pm\n4 people and 5 bags, GMC please',
+      'Hi, I need a car from Riyadh to Dammam on 9 January at 10 am\n3 passengers, sedan is fine\nSorry, make it 10 January. My brother is coming too so 5 passengers\nBetter to send an SUV',
+      'Hello how much from Madinah to Makkah?\nWe are 6 people'
+    ];
+    var places = 'jeddah airport|riyadh airport|madinah airport|dammam airport|jeddah|makkah|mecca|madinah|medina|riyadh|dammam|taif|alula|al ula|khobar|tabuk|abha|yanbu|doha|bahrain|dubai|abu dhabi';
+    var title = function (s) { return s.replace(/(^|\s)\S/g, function (m) { return m.toUpperCase(); }); };
+    var all = function (re, text) { var out = [], m; while ((m = re.exec(text))) out.push(m); return out; };
+    var parse = function (text) {
+      var t = text.toLowerCase().replace(/[ \t]+/g, ' ');
+      var pick = function (list, f) {
+        var v = list.map(f), last = v[v.length - 1], old = v.filter(function (x) { return x !== last; });
+        return last ? { v: last, was: old.length ? old[old.length - 1] : '' } : null;
+      };
+      var mon = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
+      var route = all(new RegExp('(?:from )?\\b(' + places + ') to (' + places + ')\\b', 'g'), t);
+      return [
+        ['Pickup', pick(route, function (m) { return title(m[1]); }), 'the pickup place'],
+        ['Drop-off', pick(route, function (m) { return title(m[2]); }), 'the drop-off place'],
+        ['Date', pick(all(new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)? ' + mon + '|\\b(today|tomorrow)\\b', 'g'), t), function (m) { return m[3] ? title(m[3]) : m[1] + ' ' + title(m[2]); }), 'the travel date'],
+        ['Time', pick(all(/\b(\d{1,2}(?::\d{2})?) ?(am|pm)\b/g, t), function (m) { return m[1] + ' ' + m[2]; }), 'the pickup time'],
+        ['Passengers', pick(all(/\b(\d{1,2}) (?:people|persons?|passengers?|pax|adults?)\b/g, t), function (m) { return m[1]; }), 'the number of passengers'],
+        ['Vehicle', pick(all(/\b(gmc|yukon|suburban|tahoe|suv|sedan|van|hiace|coaster|bus)\b/g, t), function (m) { return /gmc|suv/.test(m[1]) ? m[1].toUpperCase() : title(m[1]); }), 'the type of car']
+      ];
+    };
+    var picks = [].slice.call(document.querySelectorAll('.picks button'));
+    var show2 = function () {
+      var f = parse(chatIn.value), box = $('#slots'), miss = [];
+      box.textContent = '';
+      f.forEach(function (x) {
+        var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = x[0];
+        if (x[1]) {
+          dd.textContent = x[1].v;
+          if (x[1].was) { var s = document.createElement('small'); s.textContent = 'Changed from ' + x[1].was; dd.appendChild(s); }
+        } else { d.className = 'gap'; dd.textContent = 'Missing'; miss.push(x[2]); }
+        d.appendChild(dt); d.appendChild(dd); box.appendChild(d);
+      });
+      var g = function (i) { return f[i][1] && f[i][1].v; };
+      var ask = miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0];
+      $('#chatOut').textContent = !chatIn.value.trim() ? 'Write a message above to see a reply.'
+        : miss.length === f.length ? 'Thank you for your message. Where would you like to travel from and to, and on which date?'
+        : miss.length ? 'Thank you. To prepare your price, please send ' + ask + '.'
+        : 'Thank you. I have ' + g(0) + ' to ' + g(1) + ' on ' + g(2) + ' at ' + g(3) + ' for ' + g(4) + (g(4) === '1' ? ' passenger' : ' passengers') + ', vehicle: ' + g(5) + '. Is that correct? I will then send your price.';
+      picks.forEach(function (b, i) { b.setAttribute('aria-pressed', String(chatIn.value === samples[i])); });
+    };
+    picks.forEach(function (b) { b.addEventListener('click', function () { chatIn.value = samples[+b.dataset.s]; show2(); }); });
+    chatIn.addEventListener('input', show2);
+    chatIn.value = samples[1]; show2();
+  }
+
   // Search chart readout
   var tip = $('#tip');
   if (tip) {
