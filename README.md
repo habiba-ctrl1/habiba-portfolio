@@ -6,7 +6,7 @@ No build step. Edit the HTML and push.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Homepage: demos, work, CRM and ERP, AI agents, services, SEO, process, about, enquiry form |
+| `index.html` | Homepage: demos, common problems, work, services, CRM and ERP, AI agents, SEO, process, about, enquiry form |
 | `work/*.html` | Case studies |
 | `style.css` | All styles. Colours for both themes are variables at the top |
 | `site.js` | Theme switch, mobile menu, lead desk demo, chat-to-booking demo, chart readout, enquiry form |
